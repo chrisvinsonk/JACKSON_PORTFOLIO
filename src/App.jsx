@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import Globe from './components/Globe.jsx'
+const Globe = lazy(() => import('./components/Globe.jsx'))
 import './App.css'
 
 const NAV = ['Home','About','Impact','Experience','Expertise','Frameworks','Credentials','Leadership','Contact']
@@ -57,7 +57,7 @@ export default function App() {
 
       {/* HERO */}
       <section id="home" className="hero">
-        <div className="hero-globe"><Globe/></div>
+        <div className="hero-globe"><Suspense fallback={null}><Globe/></Suspense></div>
         <div className="hero-content">
           <motion.span className="eyebrow" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.2}}>Senior Cybersecurity Leader</motion.span>
           <motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.4,duration:.9}}>
@@ -206,21 +206,34 @@ export default function App() {
       <motion.section id="awards" className="awards" initial="hidden" whileInView="show" viewport={{once:true,amount:.2}} variants={fadeUp}>
         <div className="container">
           <span className="eyebrow light">Recognition</span>
-          <h2>Awards</h2>
-          <ul className="award-list">
-            <li><strong>Five EY Client Impact Awards</strong> — exceptional client service.</li>
-            <li><strong>PwC Top 10% Performer</strong> — consistently top 10%.</li>
-            <li><strong>Employee of the Month</strong> — RBS, February 2010.</li>
-          </ul>
+          <h2>Awards & Recognition</h2>
+          <div className="awards-grid">
+            <div className="award-card">
+              <span className="award-num">05</span>
+              <h3>EY Client Impact Awards</h3>
+              <p>Exceptional client service across multiple engagements.</p>
+            </div>
+            <div className="award-card">
+              <span className="award-num">Top 10%</span>
+              <h3>PwC Performer Ranking</h3>
+              <p>Consistently ranked in the top 10% of performers.</p>
+            </div>
+            <div className="award-card">
+              <span className="award-num">2010</span>
+              <h3>Employee of the Month</h3>
+              <p>RBS · February 2010.</p>
+            </div>
+          </div>
         </div>
       </motion.section>
 
       {/* CONTACT */}
       <motion.section id="contact" className="contact" initial="hidden" whileInView="show" viewport={{once:true,amount:.3}} variants={fadeUp}>
-        <div className="container">
+        <div className="container contact-inner">
+          <span className="eyebrow light">Contact</span>
           <h2>THE FUTURE IS DIGITAL.<br/>TRUST IS EVERYTHING.</h2>
-          <p>Let's build a more resilient digital world.</p>
-          <div className="hero-cta">
+          <p className="contact-sub">Let's build a more resilient digital world.</p>
+          <div className="contact-actions">
             <a href="https://www.linkedin.com/in/jacksonjosk/" target="_blank" rel="noreferrer" className="btn-primary">Connect on LinkedIn</a>
           </div>
           <p className="contact-loc">Zürich, Switzerland</p>
